@@ -1,9 +1,9 @@
 {
-  name New Media Crossing,
-  short_name Media Quiz,
-  start_url .,
-  display standalone,
-  background_color #e8f1f3,
-  theme_color #10303a,
-  icons []
+  "name": "New Media Crossing",
+  "short_name": "Media Quiz",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#e8f1f3",
+  "theme_color": "#10303a",
+  "icons": []
 }
