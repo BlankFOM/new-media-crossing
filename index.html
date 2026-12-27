@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>New Media Crossing</title>
+<meta name="claude:search" content="A quiz game covering introductory new media studies topics. Players answer multiple choice, true or false and short essay questions, laying one bridge plank per question.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8f1f3;--card:#fff;--ink:#10303a;--line:#9bb8c0;--go:#0b7a5c;--no:#b83a4b;--hi:#f2b134;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d2229;--card:#153540;--ink:#eaf6f8;--line:#477584;--go:#3fcf9f;--no:#ff8292;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0d2229;--card:#153540;--ink:#eaf6f8;--line:#477584;--go:#3fcf9f;--no:#ff8292;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 'Bricolage Grotesque',system-ui,sans-serif}
+main{max-width:660px;margin:auto;padding:24px 18px 60px}h1{font-size:2.4rem;line-height:1.05;margin:0 0 8px}h2{font-size:1.3rem;line-height:1.35}
+#bridge{display:flex;gap:3px;margin:18px 0 6px;border-bottom:4px solid var(--line);padding-bottom:4px}
+#bridge i{flex:1;height:18px;border:1px dashed var(--line);border-radius:2px}
+#bridge i.g{background:var(--go);border-style:solid}#bridge i.r{background:var(--no);border-style:solid}#bridge i.y{background:var(--hi);border-style:solid}
+button,textarea{font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:12px 14px}
+button{cursor:pointer}.o{display:block;width:100%;text-align:left;margin:10px 0}
+.o.g{border-color:var(--go);border-width:4px}.o.r{border-color:var(--no);border-width:4px}
+.main{background:var(--hi);border-color:var(--hi);color:#10303a;font-weight:800}
+textarea{width:100%;min-height:150px}:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+label{display:block;margin:8px 0}
+</style>
+<link rel="manifest" href="manifest.json">
+</head><body><main>
+<h1>New Media Crossing</h1>
+<div id="bridge" aria-label="Progress"></div><div id="stat"></div><div id="q"></div>
+</main><script>
+// [question, correct, wrong, wrong, wrong, explanation]
+const M=[["Which best describes new media?", "Interactive, digital forms that support many-to-many communication", "Only media released this year", "Print media sold through online shops", "Broadcasts that audiences cannot respond to", "Topic 1: interaction and digital access are central."], ["A teleological account of new media is concerned with…", "Ends and purposes, placing new media at the end of a line of development", "Random change with no direction", "Only the price of devices", "The legal ownership of platforms", "Topic 2: telos means end or goal."], ["McLuhan described an interconnected, collective world as the…", "Global village", "Public sphere", "Memory palace", "Virtual frontier", "Topic 2: electronic media link people globally."], ["Hypertextual navigation means…", "Moving through linked units, with the user choosing the pathway", "Reading one fixed sequence", "Copying text onto paper", "Broadcasting to a mass audience", "Topic 3: a web of connections."], ["Cybernetics mainly studies…", "Control, communication and feedback in animals and machines", "The history of cinema", "Retail marketing", "Screen design only", "Topic 5."], ["Which is an example of positive feedback?", "A microphone near a speaker building into a loud squeal", "A thermostat holding a temperature", "A cruise control keeping a steady speed", "A body cooling itself by sweating", "Topic 6: positive feedback amplifies change."], ["Which statement matches Latour’s view as taught?", "Networks include both human and nonhuman actors", "Only humans can act", "Machines are a passive background", "Culture is separate from technology", "Topic 6."], ["How does AR differ from VR?", "AR adds digital elements to the real world", "AR replaces the real world completely", "AR always needs a headset", "AR cannot run on phones", "Topic 7."], ["Gamification is…", "Applying game design elements in non-game contexts", "Making video games for profit", "Playing games at work", "Selling game consoles", "Topic 8."], ["In Topic 9, the public sphere is…", "An area of social life where people freely discuss societal problems", "A government building", "A paid advertising space", "A private chat between two people", "It is conceptual, not necessarily physical."]];
+const T=[["Media that count as “new” depend on the historical period.", true, "Topic 1: print, radio and TV were each new once."], ["The nature and culture binary fully explains the cyborg.", false, "Topic 5: cyborgs challenge that division."], ["Non-immersive VR can be experienced through an ordinary computer screen.", true, "Topic 7."], ["Leaderboards are a gamification element that can encourage competition.", true, "Topic 8."], ["Online technology automatically creates a democratic public sphere.", false, "Topic 9: it does not necessarily do so."]];
+const E=[["What makes new media “new”? Use one example.", "A definition|At least two characteristics|A specific example|Recognition that newness depends on the period"], ["Compare McLuhan and Raymond Williams on technological change.", "McLuhan: media transform experience|Williams: people and institutions shape technology|A comparison or your position"], ["Explain a cybernetic feedback loop using a recommendation system.", "Input|Response|Adjustment|A social effect"], ["Choose AR or VR and discuss one use and one challenge.", "A clear definition|A realistic use|A challenge|A possible response"], ["Has commercialisation weakened the online public sphere? Argue your view.", "A clear position|An example|A link to democratic debate|A response to the other side"]];
+const $=s=>document.querySelector(s),N=20;let i,score,streak,marks,opts;
+function el(t,x,c,f){const e=document.createElement(t);e.textContent=x;if(c)e.className=c;if(f)e.onclick=f;$('#q').append(e);return e}
+function hud(){$('#bridge').innerHTML=Array.from({length:N},(_,k)=>`<i class="${marks[k]||''}"></i>`).join('');$('#stat').textContent=`Score ${score} · Streak ${streak}`;$('#q').textContent=''}
+function start(){i=score=streak=0;marks=[];hud();el('p','Cross from one side to the other: every question lays a plank. Round 1 has 10 multiple choice, round 2 has 5 true or false, round 3 has 5 short essays. Correct answers score 10, plus 5 when you are on a streak.');el('button','Start crossing','main',show)}
+function next(){i++;i<N?show():end()}
+function show(){hud();
+if(i<15){const tf=i>=10,d=tf?T[i-10]:M[i];
+el('p',tf?`Round 2: true or false, ${i-9} of 5`:`Round 1: multiple choice, ${i+1} of 10`);el('h2',d[0]);
+const right=tf?(d[1]?'True':'False'):d[1];opts=tf?['True','False']:d.slice(1,5).sort(()=>Math.random()-.5);
+const bs=opts.map(o=>el('button',o,'o',()=>{const ok=o===right;bs.forEach(b=>{b.disabled=true;if(b.textContent===right){b.classList.add('g');b.textContent='✓ '+b.textContent}else if(b.textContent===o){b.classList.add('r');b.textContent='✗ '+b.textContent}});
+if(ok){score+=streak?15:10;streak++}else streak=0;marks[i]=ok?'g':'r';
+const s=$('#q').innerHTML;$('#bridge').children[i].className=marks[i];$('#stat').textContent=`Score ${score} · Streak ${streak}`;
+el('p',(ok?'Correct. ':'Not quite. ')+d[tf?2:5]);el('button','Next question','main',next).focus()}))}
+else{const d=E[i-15];el('p',`Round 3: short essay, ${i-14} of 5`);el('h2',d[0]);const a=el('textarea','');a.placeholder='Write 80 to 150 words';a.setAttribute('aria-label','Your answer');
+const b=el('button','Check my answer','main',()=>{if(!a.value.trim()){a.focus();return}b.remove();a.readOnly=true;el('p','Tick each point your answer covers (5 points each):');
+const c=d[1].split('|').map(p=>{const l=el('label',' '+p),x=document.createElement('input');x.type='checkbox';l.prepend(x);return x});
+el('button','Save and continue','main',()=>{const n=c.filter(x=>x.checked).length;score+=n*5;marks[i]=n==c.length?'g':'y';next()})})}}
+function end(){hud();const g=marks.slice(0,15).filter(m=>m=='g').length;el('h2','You made it across');el('p',`Final score: ${score}. You got ${g} of 15 objective questions right. Essay points are self-marked, so ask your lecturer or a classmate to check them.`);el('button','Play again','main',start)}
+start();
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js');
+  });
+}
+</script></body></html>
